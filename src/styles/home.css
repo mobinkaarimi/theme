@@ -1,0 +1,114 @@
+.site-header {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.site-header::-webkit-scrollbar {
+  display: none;
+}
+
+/* One decorative edge tab is shared by the hero controls and category reveal. */
+.edge-tab {
+  --edge-tab-width: 10rem;
+  --edge-tab-depth: 3rem;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--edge-tab-width);
+  height: var(--edge-tab-depth);
+  isolation: isolate;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.edge-tab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-ink);
+  mask: url('/assets/svg/edge-tab-shape.svg') center / 100% 100% no-repeat;
+}
+
+.hero-viewport {
+  scrollbar-width: none;
+}
+
+.hero-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-control {
+  inset-block-start: 50%;
+  width: var(--edge-tab-depth);
+  height: var(--edge-tab-width);
+  transform: translateY(-50%);
+}
+
+.carousel-control::before {
+  inset: auto;
+  width: var(--edge-tab-width);
+  height: var(--edge-tab-depth);
+}
+
+.carousel-control--previous {
+  inset-inline-start: 0;
+}
+
+.carousel-control--previous::before {
+  transform: rotate(90deg);
+}
+
+.carousel-control--next {
+  inset-inline-end: 0;
+}
+
+.carousel-control--next::before {
+  transform: rotate(-90deg);
+}
+
+.carousel-control-arrow--previous {
+  transform: rotate(-90deg);
+}
+
+.carousel-control-arrow--next {
+  transform: rotate(90deg);
+}
+
+.carousel-control:disabled {
+  cursor: default;
+}
+
+.category-toggle {
+  inset-block-start: 100%;
+  inset-inline-start: 50%;
+  transform: translateX(50%);
+  list-style: none;
+}
+
+.category-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.category-label--collapse,
+.category-disclosure[open] .category-label--expand {
+  display: none;
+}
+
+.category-disclosure[open] .category-label--collapse {
+  display: inline;
+}
+
+.category-toggle-arrow {
+  transition: transform 280ms ease-in-out;
+}
+
+.category-disclosure[open] .category-toggle-arrow {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-toggle-arrow {
+    transition: none;
+  }
+}

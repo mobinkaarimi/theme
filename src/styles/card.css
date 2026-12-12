@@ -1,0 +1,21 @@
+.card {
+  --card-transition: 300ms ease;
+}
+
+.card-action {
+  transition: background-color var(--card-transition);
+}
+
+.card-action:is(:hover, :focus-visible) {
+  background-color: var(--color-card-accent);
+}
+
+.card-action:focus-visible {
+  outline-color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-action {
+    transition: none;
+  }
+}

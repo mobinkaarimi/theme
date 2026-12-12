@@ -1,0 +1,62 @@
+.content-carousel {
+  container-type: inline-size;
+  --carousel-gap: 2rem;
+  --carousel-gutter: 1rem;
+  --carousel-track-gap: calc(var(--carousel-gap) - 2 * var(--carousel-gutter));
+}
+
+.content-carousel__viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+/* Preserve the approved 48px controls outside the cards, even on narrow screens. */
+.content-carousel .container {
+  width: min(90%, calc(100% - 7rem));
+}
+
+.content-carousel__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.content-carousel[data-embla-ready] .content-carousel__viewport {
+  overflow: hidden;
+  scroll-snap-type: none;
+}
+
+.content-carousel__track {
+  --carousel-count: 1;
+  --carousel-hover-space: 2.5rem;
+  gap: var(--carousel-track-gap);
+  touch-action: pan-y pinch-zoom;
+}
+
+.content-carousel--image-overflow .content-carousel__track {
+  --carousel-hover-space: 4rem;
+}
+
+.content-carousel__slide {
+  display: flex;
+  flex: 0 0 calc((100% - (var(--carousel-count) - 1) * var(--carousel-track-gap)) / var(--carousel-count));
+  min-width: 0;
+  padding-inline: var(--carousel-gutter);
+  padding-block: var(--carousel-hover-space);
+  scroll-snap-align: start;
+}
+
+/* Thresholds account for control lanes, slide gutters, and a card width near 240px. */
+@container (min-width: 41rem) {
+  .content-carousel__track { --carousel-count: 2; }
+  .content-carousel--image-overflow .content-carousel__track { --carousel-hover-space: 3rem; }
+}
+
+@container (min-width: 58rem) {
+  .content-carousel__track { --carousel-count: 3; }
+  .content-carousel--image-overflow .content-carousel__track { --carousel-hover-space: 2.5rem; }
+}
+
+@container (min-width: 76rem) {
+  .content-carousel__track { --carousel-count: 4; }
+}

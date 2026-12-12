@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+@import './fonts.css';
+@import './home.css';
+@import './card.css';
+@import './carousel.css';
+@import './product.css';
+
+@theme {
+  --font-sans: Morabba, sans-serif;
+  --color-header: #fdf7f1;
+  --color-ink: #352c28;
+  --color-cart-badge: #ff0000;
+  --color-accent: #ffa780;
+  --color-card-accent: #8d4825;
+  --color-card-muted: #826c61;
+  --color-card-border: #6b5a52;
+  --color-card-surface: var(--color-header);
+  --container-site: 75rem;
+  --container-wide: 87.5rem;
+  --aspect-hero: 1994 / 666;
+  --aspect-card-media: 3 / 2;
+  --radius-card: 1.125rem;
+  --spacing-header: 4.375rem;
+  --spacing-brand: 2.625rem;
+  --text-navigation: 1rem;
+}
+
+@layer base {
+  body {
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+}
+
+@utility container {
+  width: 90%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+}
+

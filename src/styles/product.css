@@ -1,0 +1,29 @@
+.product-card {
+  isolation: isolate;
+  transition: border-color var(--card-transition);
+}
+
+.product-card__media {
+  z-index: 1;
+}
+
+.product-card__image {
+  transform-origin: center bottom;
+  transition: transform var(--card-transition);
+}
+
+.product-card:is(:hover, :focus-within) {
+  z-index: 1;
+  border-color: var(--color-card-accent);
+}
+
+.product-card:is(:hover, :focus-within) .product-card__image {
+  transform: scale(1.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .product-card__image {
+    transition: none;
+  }
+}
