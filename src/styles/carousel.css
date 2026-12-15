@@ -1,20 +1,57 @@
 .content-carousel {
-  container-type: inline-size;
-  --carousel-gap: 2rem;
-  --carousel-gutter: 1rem;
-  --carousel-track-gap: calc(var(--carousel-gap) - 2 * var(--carousel-gutter));
+  container: carousel / inline-size;
+  padding-block: 2rem;
+}
+
+.home-carousels .content-carousel {
+  padding-block: 0;
+}
+
+.content-carousel__body {
+  --carousel-gutter: 0.5rem;
+  --carousel-top: 2.5rem;
+  --carousel-bottom: 2.5rem;
+  isolation: isolate;
+}
+
+/* Center the controls on the card, excluding the image and focus clearance. */
+.content-carousel .carousel-control {
+  inset-block-start: calc(50% + (var(--carousel-top) - var(--carousel-bottom)) / 2);
+}
+
+@media (width < 64rem) {
+  .content-carousel__body {
+    --carousel-top: 1.5rem;
+    --carousel-bottom: 0.5rem;
+  }
+
+  .content-carousel--image-overflow .content-carousel__body {
+    --carousel-top: 2rem;
+  }
 }
 
 .content-carousel__viewport {
+  position: relative;
+  z-index: 0;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
   scroll-snap-type: x mandatory;
 }
 
-/* Preserve the approved 48px controls outside the cards, even on narrow screens. */
-.content-carousel .container {
-  width: min(90%, calc(100% - 7rem));
+/* The transparent part of each hit area ends in the slide gutter. */
+.content-carousel__body .container {
+  width: min(90%, calc(100% - 2 * var(--carousel-control-depth)));
+}
+
+@container carousel (width < 41rem) {
+  .content-carousel__body .container {
+    width: min(27rem, calc(100% - 2 * var(--carousel-control-depth)));
+  }
+
+  .content-carousel .carousel-control {
+    width: calc(var(--carousel-control-depth) + var(--carousel-gutter));
+  }
 }
 
 .content-carousel__viewport::-webkit-scrollbar {
@@ -28,35 +65,52 @@
 
 .content-carousel__track {
   --carousel-count: 1;
-  --carousel-hover-space: 2.5rem;
-  gap: var(--carousel-track-gap);
-  touch-action: pan-y pinch-zoom;
+  display: flex;
+  width: 100%;
 }
 
-.content-carousel--image-overflow .content-carousel__track {
-  --carousel-hover-space: 4rem;
+.content-carousel[data-embla-ready] .content-carousel__track {
+  touch-action: pan-y pinch-zoom;
 }
 
 .content-carousel__slide {
   display: flex;
-  flex: 0 0 calc((100% - (var(--carousel-count) - 1) * var(--carousel-track-gap)) / var(--carousel-count));
+  /* Include both gutters in the snap width that Embla measures. */
+  flex: 0 0 calc(100% / var(--carousel-count));
   min-width: 0;
   padding-inline: var(--carousel-gutter);
-  padding-block: var(--carousel-hover-space);
+  padding-block: var(--carousel-top) var(--carousel-bottom);
   scroll-snap-align: start;
 }
 
-/* Thresholds account for control lanes, slide gutters, and a card width near 240px. */
-@container (min-width: 41rem) {
+@container carousel (min-width: 41rem) {
+  .content-carousel__body { --carousel-gutter: 0.75rem; }
   .content-carousel__track { --carousel-count: 2; }
-  .content-carousel--image-overflow .content-carousel__track { --carousel-hover-space: 3rem; }
 }
 
-@container (min-width: 58rem) {
+@container carousel (min-width: 58rem) {
   .content-carousel__track { --carousel-count: 3; }
-  .content-carousel--image-overflow .content-carousel__track { --carousel-hover-space: 2.5rem; }
 }
 
-@container (min-width: 76rem) {
+@container carousel (min-width: 76rem) {
   .content-carousel__track { --carousel-count: 4; }
+}
+
+@media (min-width: 64rem) {
+  .content-carousel .container {
+    width: min(90%, calc(100% - 7rem));
+  }
+
+  .content-carousel__body {
+    --carousel-gutter: 1rem;
+  }
+
+  .home-carousels .content-carousel {
+    max-width: none;
+    padding-block: calc(var(--spacing) * 4);
+  }
+
+  .home-carousels .content-carousel__heading > h2 {
+    margin-block-end: 0;
+  }
 }

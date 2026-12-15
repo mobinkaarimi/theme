@@ -18,12 +18,12 @@ export function renderCarousel({ id, label, slides, heading, imageOverflow = fal
   const headingId = `${id}-heading`;
   const name = heading ? `aria-labelledby="${escapeHtml(headingId)}"` : `aria-label="${escapeHtml(label)}"`;
 
-  return `<section class="content-carousel mx-auto max-w-wide py-8${imageOverflow ? ' content-carousel--image-overflow' : ''}" dir="rtl" aria-roledescription="اسلایدر" ${name} data-carousel>
-    ${heading ? `<div class="container">${renderSectionHeading(heading, headingId)}</div>` : ''}
+  return `<section class="content-carousel mx-auto max-w-wide${imageOverflow ? ' content-carousel--image-overflow' : ''}" dir="rtl" aria-roledescription="اسلایدر" ${name} data-carousel>
+    ${heading ? `<div class="content-carousel__heading container">${renderSectionHeading(heading, headingId)}</div>` : ''}
     <div class="content-carousel__body relative">
       <div class="container">
         <div id="${escapeHtml(viewportId)}" class="content-carousel__viewport" tabindex="0" aria-label="${escapeHtml(label)}" data-carousel-viewport>
-          <div class="content-carousel__track flex">
+          <div class="content-carousel__track">
             ${slides.map((slide) => `<div class="content-carousel__slide">${slide}</div>`).join('\n')}
           </div>
         </div>

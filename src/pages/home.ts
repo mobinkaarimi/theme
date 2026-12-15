@@ -10,6 +10,8 @@ export function renderHomePage(): string {
   return `<h1 class="sr-only">سکرت هوم؛ لوازم آشپزخانه و خانه</h1>
     ${renderHeroSlider(heroSlides)}
     ${renderCategorySection(categories)}
-    ${renderProductCarousel({ id: 'popular-products', products: popularProducts, heading: 'محصولات پرطرفدار' })}
-    ${renderArticleCarousel({ id: 'latest-articles', articles: latestArticles, heading: 'آخرین نوشته' })}`;
+    <div class="home-carousels pt-6 pb-10 max-lg:space-y-10 lg:py-4">
+      ${renderProductCarousel({ id: 'popular-products', products: popularProducts, heading: 'محصولات پرطرفدار' })}
+      ${renderArticleCarousel({ id: 'latest-articles', articles: latestArticles, heading: 'آخرین نوشته' })}
+    </div>`;
 }

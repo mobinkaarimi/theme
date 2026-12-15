@@ -2,11 +2,30 @@ export function initializeCategoryDisclosures(): void {
   document.querySelectorAll<HTMLDetailsElement>('[data-category-disclosure]').forEach((details) => {
     const summary = details.querySelector<HTMLElement>('summary');
     const panel = details.querySelector<HTMLElement>('[data-category-extra]');
+    const preview = details.parentElement?.querySelector<HTMLElement>('[data-category-preview]');
+    const extra = panel?.querySelector('ul');
 
-    if (!summary || !panel) return;
+    if (!summary || !panel || !preview || !extra) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mobile = window.matchMedia('(width < 48rem)');
+    const mobileExtras = Array.from(preview.querySelectorAll<HTMLElement>('[data-category-mobile-extra]'));
     let animation: Animation | null = null;
+
+    // Move the same links into the animated panel so tab order follows the summary.
+    const syncLayout = () => {
+      animation?.finish();
+      const focused = document.activeElement;
+      const movingFocus = focused instanceof HTMLElement && mobileExtras.some((item) => item.contains(focused));
+      if (mobile.matches) extra.prepend(...mobileExtras);
+      else preview.append(...mobileExtras);
+      if (movingFocus) {
+        const target = mobile.matches && !details.open ? summary : focused;
+        target.focus({ preventScroll: true });
+      }
+    };
+    mobile.addEventListener('change', syncLayout);
+    syncLayout();
 
     summary.addEventListener('click', (event) => {
       // Native details remains the fallback, including when reduced motion is requested.

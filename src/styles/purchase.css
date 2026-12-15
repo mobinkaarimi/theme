@@ -1,0 +1,127 @@
+.purchase {
+  --purchase-height: 3.125rem;
+  --purchase-motion: 240ms cubic-bezier(0.22, 0.72, 0.25, 1);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--purchase-height);
+  width: 100%;
+  min-width: 0;
+  border-radius: 0.8125rem;
+  background-color: var(--color-ink);
+  color: var(--color-header);
+  font-weight: 500;
+  isolation: isolate;
+}
+
+.purchase:not([data-filled]):has(.purchase__add:disabled) {
+  background-color: var(--color-card-muted);
+}
+
+.purchase button {
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  touch-action: manipulation;
+}
+
+.purchase button:disabled {
+  cursor: default;
+}
+
+.purchase button:focus-visible {
+  outline: 2px solid var(--color-header);
+  outline-offset: -5px;
+}
+
+.purchase__add,
+.purchase__stepper {
+  grid-area: 1 / 1;
+  border-radius: inherit;
+}
+
+.purchase__stepper {
+  display: grid;
+  grid-template-columns: minmax(2.75rem, 1fr) minmax(0, 1.2fr) minmax(2.75rem, 1fr);
+  background-color: var(--color-ink);
+}
+
+.purchase__stepper output {
+  display: grid;
+  place-items: center;
+  margin-block: 2px;
+  border-radius: calc(0.8125rem - 2px);
+  background-color: var(--color-header);
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.purchase__stepper svg {
+  grid-area: 1 / 1;
+  pointer-events: none;
+}
+
+.purchase__stepper button:disabled svg {
+  opacity: 0.46;
+}
+
+.purchase:not([data-filled]) .purchase__stepper,
+.purchase[data-filled] .purchase__add {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.purchase:not([data-single]) .purchase__trash,
+.purchase[data-single] .purchase__minus {
+  opacity: 0;
+  transform: translateY(2px) scale(0.9);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .purchase {
+    transition: background-color 180ms ease;
+  }
+
+  .purchase[data-animate] .purchase__add,
+  .purchase[data-animate] .purchase__stepper {
+    transition: opacity var(--purchase-motion), transform var(--purchase-motion);
+  }
+
+  .purchase:not([data-filled]) .purchase__stepper {
+    transform: translateY(3px);
+  }
+
+  .purchase[data-filled] .purchase__add {
+    transform: translateY(-3px);
+  }
+
+  .purchase button {
+    transition: background-color 150ms ease;
+  }
+
+  .purchase[data-animate] svg {
+    transition: opacity 160ms ease, transform 180ms ease;
+  }
+
+  .purchase__stepper button:active:not(:disabled) svg {
+    transform: scale(0.93);
+  }
+}
+
+@media (hover: hover) {
+  .purchase button:enabled:hover {
+    background-color: var(--color-card-accent);
+  }
+}
+
+.purchase button:enabled:active {
+  background-color: var(--color-card-accent);
+}
+
+@media (width < 64rem) {
+  .purchase button {
+    scroll-margin-block-end: 1rem;
+  }
+}

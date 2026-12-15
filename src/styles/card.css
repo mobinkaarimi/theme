@@ -3,7 +3,7 @@
 }
 
 .card-action {
-  transition: background-color var(--card-transition);
+  transition: background-color var(--card-transition, 300ms ease);
 }
 
 .card-action:is(:hover, :focus-visible) {
@@ -12,6 +12,72 @@
 
 .card-action:focus-visible {
   outline-color: var(--color-ink);
+}
+
+/* Keep the catalog grids independent of the carousel's available width. */
+@container carousel (width < 64rem) {
+  .card__body {
+    padding: clamp(0.875rem, 4.25cqi, 1.125rem);
+  }
+
+  .card__body h3 {
+    font-size: clamp(1rem, 4.4cqi, 1.125rem);
+    line-height: 1.625rem;
+    text-wrap: pretty;
+  }
+
+  .card__description {
+    margin-block-start: 0.5rem;
+    min-height: 0;
+    line-height: 1.5rem;
+  }
+
+  .article-card h3 a {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+  }
+
+  .article-card .card__description {
+    margin-block-end: 1rem;
+  }
+
+  .card-action {
+    min-height: 2.75rem;
+    padding: 0.625rem 1rem;
+    border-radius: 0.625rem;
+    font-weight: 500;
+  }
+
+  .article-card .card-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+  }
+
+  .article-card .card-action::after {
+    content: '';
+    width: 0.75rem;
+    height: 0.375rem;
+    background: url('/assets/svg/arrow-style.svg') center / contain no-repeat;
+    transform: rotate(90deg);
+  }
+}
+
+@container carousel (width < 41rem) {
+  .card__body h3 {
+    min-height: 0;
+  }
+
+  .article-card__media {
+    aspect-ratio: 2 / 1;
+  }
+
+  .product-card__media {
+    aspect-ratio: 5 / 3;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

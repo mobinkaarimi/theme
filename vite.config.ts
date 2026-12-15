@@ -1,20 +1,24 @@
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
-import { renderHeader } from './src/components/layout/header.ts';
-import { mainNavigation } from './src/data/navigation.ts';
-import { renderHomePage } from './src/pages/home.ts';
+import { renderStaticPage, staticPages } from './src/pages/index.ts';
 
 export default defineConfig({
-  base: './',
+  base: '/',
+  build: {
+    rolldownOptions: {
+      input: staticPages.map((page) => page.input),
+    },
+  },
   plugins: [
     tailwindcss(),
     {
-      name: 'secret-home-static-sections',
+      name: 'secret-home-static-pages',
       transformIndexHtml: {
         order: 'pre',
-        handler: (html) => html
-          .replace('<!-- site-header -->', renderHeader(mainNavigation))
-          .replace('<!-- home-content -->', renderHomePage()),
+        handler: (html, context) => {
+          const document = renderStaticPage(context.path);
+          return document ? html.replace('<!-- page-document -->', () => document) : html;
+        },
       },
     },
   ],

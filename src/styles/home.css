@@ -1,16 +1,7 @@
-.site-header {
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.site-header::-webkit-scrollbar {
-  display: none;
-}
-
 /* One decorative edge tab is shared by the hero controls and category reveal. */
 .edge-tab {
-  --edge-tab-width: 10rem;
-  --edge-tab-depth: 3rem;
+  /* Keep the supplied mask's 160 × 48 proportions. */
+  --edge-tab-width: calc(var(--edge-tab-depth) * 10 / 3);
   position: absolute;
   display: grid;
   place-items: center;
@@ -26,8 +17,9 @@
   position: absolute;
   inset: 0;
   z-index: -1;
+  pointer-events: none;
   background: var(--color-ink);
-  mask: url('/assets/svg/edge-tab-shape.svg') center / 100% 100% no-repeat;
+  mask: var(--edge-tab-mask);
 }
 
 .hero-viewport {
@@ -38,17 +30,54 @@
   display: none;
 }
 
+@media (width < 64rem) {
+  /* Crop the empty sides first, then ease back to the original panorama on tablets. */
+  .hero-viewport {
+    width: 100%;
+    aspect-ratio: 25 / 12;
+    max-height: calc(8rem + 21vw);
+  }
+
+  .hero-viewport img {
+    object-position: 48% center;
+  }
+
+  .hero-slider .carousel-control {
+    --edge-tab-depth: clamp(1.375rem, 6.5vw, 2.75rem);
+  }
+}
+
 .carousel-control {
+  --edge-tab-depth: var(--carousel-control-depth);
   inset-block-start: 50%;
-  width: var(--edge-tab-depth);
+  z-index: 1;
+  touch-action: manipulation;
+  grid-template: 100% / var(--edge-tab-depth);
+  justify-content: start;
+  width: max(2.75rem, var(--edge-tab-depth));
   height: var(--edge-tab-width);
+  /* Contain the unrotated mask inside the button's hit area. */
+  overflow: clip;
   transform: translateY(-50%);
 }
 
 .carousel-control::before {
-  inset: auto;
+  position: static;
+  grid-area: 1 / 1;
   width: var(--edge-tab-width);
   height: var(--edge-tab-depth);
+}
+
+.carousel-control img {
+  grid-area: 1 / 1;
+  width: max(0.875rem, calc(var(--edge-tab-depth) / 2));
+  height: auto;
+  pointer-events: none;
+}
+
+.carousel-control:focus-visible {
+  outline-offset: -3px;
+  outline-color: var(--color-card-accent);
 }
 
 .carousel-control--previous {
@@ -61,6 +90,7 @@
 
 .carousel-control--next {
   inset-inline-end: 0;
+  justify-content: end;
 }
 
 .carousel-control--next::before {
@@ -75,15 +105,70 @@
   transform: rotate(90deg);
 }
 
+.carousel-control:enabled {
+  cursor: pointer;
+}
+
 .carousel-control:disabled {
-  cursor: default;
+  pointer-events: none;
+}
+
+.content-carousel .carousel-control:disabled img {
+  opacity: 0.4;
+}
+
+.category-section {
+  --notch-depth: 2rem;
+  margin-block-end: var(--notch-depth);
+}
+
+.category-card__icon {
+  background-color: var(--color-header);
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+.category-card:focus-visible .category-card__icon {
+  background-color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .category-card:hover .category-card__icon {
+    background-color: var(--color-accent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .category-card__icon {
+    transition: background-color 220ms ease;
+  }
+}
+
+/* Without JavaScript, opening details also reveals links 7–10 on phones. */
+@media (width < 48rem) {
+  [data-category-preview]:has(+ details:not([open])) [data-category-mobile-extra] {
+    display: none;
+  }
+}
+
+@media (width >= 48rem) {
+  .category-section { --notch-depth: 3rem; }
 }
 
 .category-toggle {
+  --edge-tab-depth: var(--notch-depth);
   inset-block-start: 100%;
   inset-inline-start: 50%;
   transform: translateX(50%);
   list-style: none;
+}
+
+.category-toggle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  min-height: 2.75rem;
 }
 
 .category-toggle::-webkit-details-marker {
@@ -100,6 +185,8 @@
 }
 
 .category-toggle-arrow {
+  width: calc(var(--notch-depth) / 2);
+  height: auto;
   transition: transform 280ms ease-in-out;
 }
 

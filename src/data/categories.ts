@@ -1,6 +1,6 @@
 import type { Category } from '../types/category.ts';
 
-export const categories: readonly Category[] = [
+const categoryRecords: readonly Category[] = [
   { id: 'stainless-steel', label: 'ظروف استیل', icon: 'assets/svg/stainless-steel.svg' },
   { id: 'salt-pepper', label: 'فلفل ساب و نمکدان', icon: 'assets/svg/salt-pepper.svg' },
   { id: 'food-storage', label: 'ظروف فریزری و نگهدارنده', icon: 'assets/svg/food-storage.svg' },
@@ -16,3 +16,9 @@ export const categories: readonly Category[] = [
   { id: 'basin-colander', label: 'لگن و آبکش', icon: 'assets/svg/basin-colander.svg' },
   { id: 'other-products', label: 'سایر محصولات', icon: 'assets/svg/other-products.svg' },
 ];
+
+// IDs are stable category slugs; every presentation uses the same destination.
+export const categories: readonly Category[] = categoryRecords.map((category) => ({
+  ...category,
+  href: `%BASE_URL%products/?category=${category.id}`,
+}));

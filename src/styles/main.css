@@ -1,20 +1,27 @@
 @import 'tailwindcss';
 @import './fonts.css';
+@import './mobile-navigation.css';
 @import './home.css';
 @import './card.css';
 @import './carousel.css';
 @import './product.css';
+@import './purchase.css';
 
 @theme {
   --font-sans: Morabba, sans-serif;
   --color-header: #fdf7f1;
   --color-ink: #352c28;
   --color-cart-badge: #ff0000;
+  --color-danger: var(--color-cart-badge);
+  --color-status-success: #386b52;
+  --color-status-failure: #9a4f45;
+  --color-status-pending: #926a2b;
   --color-accent: #ffa780;
   --color-card-accent: #8d4825;
   --color-card-muted: #826c61;
   --color-card-border: #6b5a52;
   --color-card-surface: var(--color-header);
+  --color-shop-panel: #faecdf;
   --container-site: 75rem;
   --container-wide: 87.5rem;
   --aspect-hero: 1994 / 666;
@@ -26,7 +33,31 @@
 }
 
 @layer base {
+  :root {
+    --edge-tab-mask: url('/assets/svg/edge-tab-shape.svg') center / 100% 100% no-repeat;
+    --carousel-control-depth: clamp(1.5rem, 6.25vw, 1.75rem);
+  }
+
+  @media (width >= 41rem) {
+    :root { --carousel-control-depth: 2.25rem; }
+  }
+
+  @media (width >= 64rem) {
+    :root { --carousel-control-depth: 3rem; }
+  }
+
+  html, body {
+    overflow-x: clip;
+  }
+
+  /* Let nested layouts and local scrollports shrink to their available width. */
+  :where(body, .grid) > *,
+  :where(.flex) > :where(.grid, .flex, .overflow-x-auto) {
+    min-inline-size: 0;
+  }
+
   body {
+    background-color: var(--color-white);
     color: var(--color-ink);
     font-family: var(--font-sans);
   }

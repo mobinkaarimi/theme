@@ -1,0 +1,30 @@
+.cart-layout[hidden] {
+  display: none;
+}
+
+.cart-item {
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  grid-template-areas:
+    'image title'
+    'image price'
+    'control control';
+}
+
+.cart-item__image { grid-area: image; }
+.cart-item__title { grid-area: title; }
+.cart-item__price { grid-area: price; }
+.cart-item .purchase {
+  grid-area: control;
+  justify-self: end;
+  max-width: 10rem;
+  --purchase-height: 2.75rem;
+}
+
+@media (min-width: 40rem) {
+  .cart-item {
+    grid-template-columns: 3.5rem minmax(0, 1fr) 10rem;
+    grid-template-areas:
+      'image title control'
+      'image price control';
+  }
+}

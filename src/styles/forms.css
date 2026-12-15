@@ -1,0 +1,24 @@
+.form-control {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-card-border) 35%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  font: inherit;
+  line-height: 1.75;
+}
+
+textarea.form-control {
+  resize: vertical;
+}
+
+.form-control:focus-visible {
+  outline-color: var(--color-card-accent);
+}
+
+[data-validate-field][aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
