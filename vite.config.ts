@@ -12,6 +12,17 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     {
+      name: 'secret-home-pages-preview',
+      apply: (_, { command, mode }) => command === 'build' && mode === 'pages',
+      transformIndexHtml() {
+        return [
+          { tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } },
+          // Keep demo forms local even if a submit handler fails.
+          { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: "form-action 'none'" } },
+        ];
+      },
+    },
+    {
       name: 'secret-home-static-pages',
       transformIndexHtml: {
         order: 'pre',
